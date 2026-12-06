@@ -42,14 +42,14 @@ The brink, behind the bar (3x):
 omarchy plugin add https://github.com/Tiedeyez/tidal.git --enable
 ```
 
-Then add the companion theme and switch to it:
+The falls now run on your current theme, under your bar. For the full picture (a transparent bar with the river running behind it, and matching colours), add the companion theme and switch to it:
 
 ```bash
 cp -r ~/.config/omarchy/plugins/tiedeyez.tidal/theme/tidal ~/.config/omarchy/themes/
 omarchy theme set tidal
 ```
 
-Tidal only draws while the Tidal theme is active, so your other themes stay exactly as they were. The theme is copied rather than installed from git because Omarchy only loads a theme's Lua file (its border colours and flat window look) from your own themes folder. The theme's `shell.bar.toml` makes the bar transparent so the brink shows through; without the theme the plugin stays off.
+Once the Tidal theme is in your themes folder, Tidal draws only while it is the active theme, so your other themes stay exactly as they were. Before that it draws on whatever theme you use. To choose for yourself, set `themes` (below). The theme is copied rather than installed from git because Omarchy only loads a theme's Lua file (its border colours and flat window look) from your own themes folder. The theme's `shell.bar.toml` makes the bar transparent so the brink shows through; on other themes the brink is off unless you set `"barWater": true`.
 
 Tidal sits on the layer just above your normal wallpaper and below your windows, and clicks pass straight through. If you run another animated-background plugin, disable it while you use Tidal, or both will draw.
 
@@ -76,9 +76,9 @@ All optional, in Tidal's entry in `~/.config/omarchy/shell.json`; the file is wa
 | `pixelSize` | `5` | Screen pixels per art pixel. Lower is finer and costs more. |
 | `fps` | `12` | Redraws per second (1 to 30). The motion is designed for 10 to 12, like the classic tiles. |
 | `pauseUnderWindows` | `true` | Hold the falls still while tiled windows fill the workspace. |
-| `barWater` | `true` | Draw the brink behind the bar. Only used when the bar is at the top. |
+| `barWater` | on under the companion theme, off on others | Draw the brink behind the bar. Only used when the bar is at the top. |
 | `koi` | `true` | A gold koi leaps from the pool every 40 seconds. |
-| `themes` | `["tidal"]` | Theme names Tidal draws on; `["*"]` for every theme. |
+| `themes` | every theme until the companion theme is installed, then `["tidal"]` | Theme names Tidal draws on; `["*"]` for every theme. |
 | `clockOffset` | `0` | Start the clock this many seconds into the 960-second loop (for testing the loop point). |
 
 The brink follows your bar's height automatically (Omarchy's own `[bar] size-horizontal`).

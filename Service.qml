@@ -17,7 +17,11 @@ import qs.Commons
 // Both redraw `fps` times a second and share one clock, so a surge of water
 // passes from the brink down into the pool.
 //
-// Runs only while the active theme is one of `themes` (default: "tidal").
+// Where it draws: on the themes named in the `themes` setting. With no such
+// setting it draws on every theme until the companion Tidal theme is in your
+// themes folder, and from then on only while Tidal is the active theme. So a
+// plain `omarchy plugin add --enable` shows the falls straight away, and
+// adding the theme confines them to it.
 // The falls pause while a fullscreen or tiled window covers the workspace;
 // the brink pauses only under a fullscreen window. Reads a few files, writes
 // nothing, runs no processes (DISCLOSURE.md).
@@ -25,6 +29,7 @@ import qs.Commons
 // Optional settings, in this plugin's entry in ~/.config/omarchy/shell.json:
 //   { "id": "tiedeyez.tidal", "pixelSize": 5, "fps": 12, "pauseUnderWindows": true,
 //     "barWater": true, "koi": true, "themes": ["tidal"] }
+// `themes` and `barWater` have no fixed default; see `themes` and `barWater` below.
 Item {
   id: root
 
@@ -41,10 +46,16 @@ Item {
   readonly property int pixelSize: setting("pixelSize", 5, 1, 16)
   readonly property int fps: setting("fps", 12, 1, 30)
   readonly property bool pauseUnderWindows: flag("pauseUnderWindows", true)
-  // "*" in themes = every theme
-  readonly property var themes: Array.isArray(settings.themes) ? settings.themes : ["tidal"]
-  // the brink needs a top bar; the theme makes the bar transparent so it shows
-  readonly property bool barWater: flag("barWater", true) && barPosition === "top"
+  // "*" in themes = every theme. Unset: every theme until the companion theme
+  // is installed, then only that theme (see the top of this file).
+  readonly property string companionTheme: "tidal"
+  property bool companionInstalled: false
+  readonly property var themes: Array.isArray(settings.themes) ? settings.themes
+    : companionInstalled ? [companionTheme] : ["*"]
+  // The brink needs a top bar that the water can show through. The companion
+  // theme makes the bar transparent, so unset it is on only under that theme;
+  // on another theme the bar is usually opaque and the falls start beneath it.
+  readonly property bool barWater: flag("barWater", themeName === companionTheme) && barPosition === "top"
   // a gold koi leaps from the pool every 40 seconds
   readonly property bool koi: flag("koi", true)
   readonly property int barHeight: Style.bar.sizeHorizontal
@@ -67,6 +78,29 @@ Item {
       } catch (e) { root.settings = ({}) }
     }
     onLoadFailed: root.settings = ({})
+  }
+
+  // ---- is the companion theme in the themes folder? ---------------------------
+  // Read-only: its colors.toml either loads or it does not. A watch sees the
+  // file change or go, but not a file that was not there when the watch began,
+  // so while the theme is absent it is looked for again every ten seconds and
+  // on every theme change. Copying the theme in, or removing it, takes effect
+  // without a restart.
+  Timer {
+    interval: 10000
+    repeat: true
+    running: !root.companionInstalled && !Array.isArray(root.settings.themes)
+    onTriggered: companion.reload()
+  }
+  onThemeNameChanged: companion.reload()
+  FileView {
+    id: companion
+    path: Quickshell.env("HOME") + "/.config/omarchy/themes/" + root.companionTheme + "/colors.toml"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.companionInstalled = true
+    onLoadFailed: root.companionInstalled = false
   }
 
   // ---- only on the chosen themes -------------------------------------------
