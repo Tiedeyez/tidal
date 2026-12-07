@@ -43,4 +43,4 @@ No network access, no processes, no shell commands, no clipboard, no notificatio
 
 ## The companion theme
 
-`theme/tidal/` is a normal Omarchy theme: `colors.toml`, `icons.theme` (Yaru-blue-dark), `shell.bar.toml` (sets the bar's `background-alpha` to 0 so the brink shows through), `hyprland.lua` (border colours, flat look, short one-shot animations; nothing runs), a recoloured Omarchy wallpaper and unlock image, and a preview. It does nothing until you copy it into `~/.config/omarchy/themes/` and select it.
+`theme/tidal/` is a normal Omarchy theme: `colors.toml`, `icons.theme` (Yaru-blue-dark; read only by Omarchy 4.5 and earlier), `shell.bar.toml` (sets the bar's `background-alpha` to 0 so the brink shows through), `hyprland.lua` (border colours, flat look, short one-shot animations; nothing runs), a recoloured Omarchy wallpaper and unlock image (the unlock image is shown only by Omarchy 4.5 and earlier), and a preview. It does nothing until you copy it into `~/.config/omarchy/themes/` and select it.

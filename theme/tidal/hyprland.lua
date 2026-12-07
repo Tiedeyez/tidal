@@ -54,7 +54,9 @@ hl.config({
     shadow = {
       enabled = false,
       range = 0,
-      render_power = 0,
+      -- Hyprland 0.57 accepts 1..4 here (0 is a config error); with shadows
+      -- off the value changes nothing on screen.
+      render_power = 1,
       color = "rgba(00000000)",
       color_inactive = "rgba(00000000)",
     },

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2
+
+- **Fixed: a config error with the companion theme on Hyprland 0.57** (shipped with Omarchy 4.6). The theme set the shadow's `render_power` to 0, which Hyprland 0.57 rejects (it now accepts 1 to 4). It is 1 now; shadows stay off, so nothing on screen changes. Checked with `Hyprland --verify-config` on 0.57.2.
+- DISCLOSURE: the theme's `icons.theme` and unlock image are only read by Omarchy 4.5 and earlier; 4.6 ignores them.
+
 ## 1.1.1
 
 - **The falls show straight after a standard install.** Until now Tidal drew only while the companion Tidal theme was active, and that theme has to be copied in by hand, so `omarchy plugin add --enable` on its own showed nothing. With no `themes` setting it now draws on every theme until the companion theme is in your themes folder, and from then on only while Tidal is the active theme, as before. A `themes` setting still decides for itself. Found by the Omarchy marketplace review.
